@@ -1,0 +1,57 @@
+{
+  "name": "Grünbär Naturkost",
+  "tagline": "Bio für Bernau.",
+  "subtitle": "Ihr Bioladen für hochwertige, natürliche und regionale Produkte.",
+  "seo": {
+    "title": "Grünbär Naturkost – Bio für Bernau bei Berlin",
+    "description": "Grünbär Naturkost in Bernau bei Berlin: Ihr Bioladen in der Berliner Straße 52 für frisches Obst & Gemüse, Backwaren, Getreidemühle und regionale Bio-Lebensmittel."
+  },
+  "owner": {
+    "name": "Saskia Nöring",
+    "businessName": "Grünbär Naturkost"
+  },
+  "address": {
+    "street": "Berliner Straße 52",
+    "postalCode": "16321",
+    "city": "Bernau bei Berlin",
+    "mapsUrl": "https://www.openstreetmap.org/search?query=Berliner+Stra%C3%9Fe+52%2C+16321+Bernau+bei+Berlin"
+  },
+  "contact": {
+    "phoneDisplay": "03338 459648",
+    "phoneHref": "tel:+493338459648",
+    "email": "gruenbaer-naturkost@web.de"
+  },
+  "openingHours": [
+    {
+      "days": "Montag – Freitag",
+      "hours": "9:00 – 18:00 Uhr",
+      "schemaDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "days": "Samstag",
+      "hours": "9:00 – 14:00 Uhr",
+      "schemaDays": ["Saturday"],
+      "opens": "09:00",
+      "closes": "14:00"
+    }
+  ],
+  "sortiment": {
+    "heading": "Unser Sortiment",
+    "description": "Bei uns finden Sie frisches Obst und Gemüse – darunter regionales Gemüse von Gemüsebau Seeger aus Börnicke –, Backwaren, unsere Getreidemühle sowie frische Fleischwaren vom Jahnsfelder Landhof und aus Gut Kerkow.",
+    "item1Title": "Obst & Gemüse",
+    "item2Title": "Backwaren",
+    "item3Title": "Getreidemühle"
+  },
+  "about": {
+    "heading": "Über uns",
+    "paragraph1": "Grünbär Naturkost ist Ihr Bioladen in der Berliner Straße in Bernau bei Berlin. Wir stehen für einen bewussten, ökologischen und nachhaltigen Einkauf mit hochwertigen Bio-Lebensmitteln und regionalen Erzeugnissen.",
+    "paragraph2": "Von frischem Gemüse aus dem nahegelegenen Börnicke über duftende Backwaren und frisch gemahlenes Getreide bis hin zu Fleischwaren ausgewählter Höfe aus der Region legen wir Wert auf natürliche Qualität und persönliche Nähe vor Ort.",
+    "note": "Für regelmäßige Einkäufe bieten wir im Laden die Grünbär Karte mit 10 % Rabatt auf jeden Einkauf an (ausgenommen Töpferwaren und Zeitschriften)."
+  },
+  "legal": {
+    "vatId": "",
+    "ecoControlBody": ""
+  }
+}

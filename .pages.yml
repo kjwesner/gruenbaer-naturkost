@@ -1,0 +1,161 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: website
+    label: Grünbär Naturkost – Inhalte
+    type: file
+    path: src/content/site.json
+    format: json
+    fields:
+      - name: name
+        label: Ladenname
+        type: string
+        required: true
+      - name: tagline
+        label: Hero-Überschrift
+        type: string
+        required: true
+      - name: subtitle
+        label: Hero-Untertitel
+        type: text
+        required: true
+
+      - name: sortiment
+        label: Unser Sortiment
+        type: object
+        fields:
+          - name: heading
+            label: Überschrift
+            type: string
+            required: true
+          - name: description
+            label: Beschreibung
+            type: text
+            required: true
+          - name: item1Title
+            label: Beschriftung 1 (Beeren)
+            type: string
+            required: true
+          - name: item2Title
+            label: Beschriftung 2 (Brot)
+            type: string
+            required: true
+          - name: item3Title
+            label: Beschriftung 3 (Getreidesack)
+            type: string
+            required: true
+
+      - name: about
+        label: Über uns
+        type: object
+        fields:
+          - name: heading
+            label: Überschrift
+            type: string
+            required: true
+          - name: paragraph1
+            label: Absatz 1
+            type: text
+            required: true
+          - name: paragraph2
+            label: Absatz 2
+            type: text
+          - name: note
+            label: Hinweis (z. B. Grünbär Karte)
+            type: text
+
+      - name: openingHours
+        label: Öffnungszeiten
+        type: object
+        list: true
+        fields:
+          - name: days
+            label: Tage (z. B. Montag – Freitag)
+            type: string
+            required: true
+          - name: hours
+            label: Zeiten (z. B. 9:00 – 18:00 Uhr)
+            type: string
+            required: true
+          - name: opens
+            label: Öffnet (HH:MM für Google)
+            type: string
+          - name: closes
+            label: Schließt (HH:MM für Google)
+            type: string
+
+      - name: address
+        label: Adresse
+        type: object
+        fields:
+          - name: street
+            label: Straße & Hausnummer
+            type: string
+            required: true
+          - name: postalCode
+            label: Postleitzahl
+            type: string
+            required: true
+          - name: city
+            label: Ort
+            type: string
+            required: true
+          - name: mapsUrl
+            label: Link zur Routenplanung
+            type: string
+
+      - name: contact
+        label: Kontakt
+        type: object
+        fields:
+          - name: phoneDisplay
+            label: Telefonnummer (Anzeige)
+            type: string
+            required: true
+          - name: phoneHref
+            label: Telefon-Link (tel:+49...)
+            type: string
+            required: true
+          - name: email
+            label: E-Mail-Adresse
+            type: string
+            required: true
+
+      - name: owner
+        label: Inhaberin (Impressum & Datenschutz)
+        type: object
+        fields:
+          - name: name
+            label: Name der Inhaberin
+            type: string
+            required: true
+          - name: businessName
+            label: Geschäftsname
+            type: string
+            required: true
+
+      - name: legal
+        label: Optionale Pflichtangaben (Impressum)
+        type: object
+        fields:
+          - name: vatId
+            label: Umsatzsteuer-ID (optional)
+            type: string
+          - name: ecoControlBody
+            label: Öko-Kontrollstelle DE-ÖKO-xxx (optional)
+            type: string
+
+      - name: seo
+        label: SEO (Suchmaschinen)
+        type: object
+        fields:
+          - name: title
+            label: Seitentitel
+            type: string
+            required: true
+          - name: description
+            label: Meta-Beschreibung
+            type: text
+            required: true
