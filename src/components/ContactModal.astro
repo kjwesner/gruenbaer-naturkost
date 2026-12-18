@@ -1,0 +1,211 @@
+---
+import { siteConfig } from '../config/site';
+---
+
+<dialog
+  id="kontakt-dialog"
+  class="contact-modal"
+  aria-labelledby="kontakt-dialog-title"
+  aria-describedby="kontakt-dialog-desc"
+>
+  <div class="contact-modal-inner">
+    <div class="contact-modal-header">
+      <div>
+        <h2 id="kontakt-dialog-title" class="contact-modal-title">Kontakt aufnehmen</h2>
+        <p id="kontakt-dialog-desc" class="contact-modal-intro">
+          Schreiben Sie uns gerne eine Nachricht – wir melden uns so bald wie möglich bei Ihnen.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="contact-modal-close"
+        data-close-contact
+        aria-label="Kontaktformular schließen"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <form
+      id="kontakt-form"
+      class="contact-form"
+      data-recipient={siteConfig.contact.email}
+      novalidate
+    >
+      <div class="form-row">
+        <div class="form-field">
+          <label for="kontakt-name">Ihr Name <span aria-hidden="true">*</span></label>
+          <input
+            id="kontakt-name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="Vor- und Nachname"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="kontakt-email">Ihre E-Mail-Adresse <span aria-hidden="true">*</span></label>
+          <input
+            id="kontakt-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="name@beispiel.de"
+          />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="kontakt-subject">Betreff</label>
+        <input
+          id="kontakt-subject"
+          name="subject"
+          type="text"
+          placeholder="z. B. Frage zum Sortiment"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="kontakt-message">Ihre Nachricht <span aria-hidden="true">*</span></label>
+        <textarea
+          id="kontakt-message"
+          name="message"
+          rows="4"
+          required
+          placeholder="Wie können wir Ihnen weiterhelfen?"
+        ></textarea>
+      </div>
+
+      <p id="kontakt-status" class="form-status" role="status" aria-live="polite" hidden></p>
+
+      <div class="form-actions">
+        <button type="submit" class="form-submit-btn">Nachricht senden</button>
+        <p class="form-hint">
+          Öffnet Ihr E-Mail-Programm mit Ihrer vorausgefüllten Nachricht an{' '}
+          <a href={siteConfig.contact.emailHref}>{siteConfig.contact.email}</a>.
+        </p>
+      </div>
+    </form>
+
+    <div class="contact-modal-footer">
+      <span>Oder direkt im Laden erreichen:</span>
+      <div class="contact-modal-direct">
+        <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href={siteConfig.contact.emailHref}>{siteConfig.contact.email}</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('kontakt-dialog') as HTMLDialogElement | null;
+  const form = document.getElementById('kontakt-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('kontakt-status') as HTMLParagraphElement | null;
+
+  if (dialog && form) {
+    let lastTrigger: HTMLElement | null = null;
+
+    const openDialog = (trigger?: HTMLElement | null) => {
+      lastTrigger = trigger ?? null;
+      if (statusEl) {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+        statusEl.classList.remove('is-error', 'is-success');
+      }
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      const firstInput = form.querySelector<HTMLInputElement>('#kontakt-name');
+      firstInput?.focus();
+    };
+
+    const closeDialog = () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+      lastTrigger?.focus();
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-open-contact]').forEach((el) => {
+      el.addEventListener('click', (event) => {
+        event.preventDefault();
+        openDialog(el);
+      });
+    });
+
+    dialog.querySelectorAll<HTMLElement>('[data-close-contact]').forEach((el) => {
+      el.addEventListener('click', closeDialog);
+    });
+
+    // Klick auf den Backdrop schließt das Pop-up
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        closeDialog();
+      }
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const nameInput = form.elements.namedItem('name') as HTMLInputElement;
+      const emailInput = form.elements.namedItem('email') as HTMLInputElement;
+      const subjectInput = form.elements.namedItem('subject') as HTMLInputElement;
+      const messageInput = form.elements.namedItem('message') as HTMLTextAreaElement;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const subject = subjectInput.value.trim() || 'Anfrage über gruenbaer-naturkost.com';
+      const message = messageInput.value.trim();
+
+      if (!name || !email || !emailInput.checkValidity() || !message) {
+        if (statusEl) {
+          statusEl.textContent =
+            'Bitte füllen Sie Name, eine gültige E-Mail-Adresse und Ihre Nachricht aus.';
+          statusEl.classList.remove('is-success');
+          statusEl.classList.add('is-error');
+          statusEl.hidden = false;
+        }
+        if (!name) nameInput.focus();
+        else if (!email || !emailInput.checkValidity()) emailInput.focus();
+        else messageInput.focus();
+        return;
+      }
+
+      const recipient = form.dataset.recipient || 'gruenbaer-naturkost@web.de';
+      const body = [
+        `Name: ${name}`,
+        `E-Mail: ${email}`,
+        '',
+        'Nachricht:',
+        message,
+      ].join('\n');
+
+      const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      if (statusEl) {
+        statusEl.textContent =
+          'Vielen Dank! Ihr E-Mail-Programm wird mit Ihrer vorbereiteten Nachricht geöffnet.';
+        statusEl.classList.remove('is-error');
+        statusEl.classList.add('is-success');
+        statusEl.hidden = false;
+      }
+
+      window.location.href = mailtoUrl;
+    });
+  }
+</script>

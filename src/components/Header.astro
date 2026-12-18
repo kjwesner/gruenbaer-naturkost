@@ -1,0 +1,111 @@
+---
+import { siteConfig } from '../config/site';
+---
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="brand-link" aria-label={`${siteConfig.name} – Startseite`}>
+        <img
+          src="/images/logo-gruenbaer.webp"
+          alt="Logo Grünbär Naturkost"
+          width="840"
+          height="319"
+          class="brand-logo"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </a>
+
+      <nav class="primary-nav" aria-label="Hauptnavigation">
+        <ul>
+          {siteConfig.navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-open-contact={item.href === '/#kontakt' ? '' : undefined}
+                aria-haspopup={item.href === '/#kontakt' ? 'dialog' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Menü öffnen"
+      >
+        <span>Menü</span>
+        <span class="menu-toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-navigation" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+    <div class="container">
+      <ul>
+        {siteConfig.navigation.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-open-contact={item.href === '/#kontakt' ? '' : undefined}
+              aria-haspopup={item.href === '/#kontakt' ? 'dialog' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const mobileNav = document.getElementById('mobile-navigation');
+
+  if (toggleBtn && mobileNav) {
+    const closeMenu = () => {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.setAttribute('aria-label', 'Menü öffnen');
+      mobileNav.classList.remove('is-open');
+      mobileNav.hidden = true;
+    };
+
+    const openMenu = () => {
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      toggleBtn.setAttribute('aria-label', 'Menü schließen');
+      mobileNav.hidden = false;
+      mobileNav.classList.add('is-open');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

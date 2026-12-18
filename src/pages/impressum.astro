@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../config/site';
+---
+
+<Layout
+  title={`Impressum – ${siteConfig.name}`}
+  description={`Impressum und gesetzliche Anbieterkennzeichnung von ${siteConfig.name} in ${siteConfig.address.city}.`}
+  canonicalPath="/impressum"
+  noindex={true}
+>
+  <article class="legal-page">
+    <div class="container legal-container">
+      <a href="/" class="legal-back">&larr; Zurück zur Startseite</a>
+      <h1>Impressum</h1>
+
+      <section class="legal-section">
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <p>
+          {siteConfig.owner.name}<br />
+          {siteConfig.owner.businessName}<br />
+          {siteConfig.address.street}<br />
+          {siteConfig.address.postalCode} {siteConfig.address.city}
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>Kontakt</h2>
+        <p>
+          Telefon: <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a><br />
+          E-Mail: <a href={siteConfig.contact.emailHref}>{siteConfig.contact.email}</a>
+        </p>
+      </section>
+
+      {siteConfig.legal.vatId && (
+        <section class="legal-section">
+          <h2>Umsatzsteuer-ID</h2>
+          <p>
+            Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
+            {siteConfig.legal.vatId}
+          </p>
+        </section>
+      )}
+
+      {siteConfig.legal.ecoControlBody && (
+        <section class="legal-section">
+          <h2>Öko-Kontrollstelle</h2>
+          <p>{siteConfig.legal.ecoControlBody}</p>
+        </section>
+      )}
+
+      <section class="legal-section">
+        <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
+        <p>
+          Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+          Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>Haftung für Inhalte</h2>
+        <p>
+          Als Diensteanbieter sind wir gemäß den allgemeinen Gesetzen für eigene Inhalte auf diesen
+          Seiten verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte
+          fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine
+          rechtswidrige Tätigkeit hinweisen.
+        </p>
+        <p>
+          Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den
+          allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch
+          erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei
+          Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend
+          entfernen.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>Haftung für Links</h2>
+        <p>
+          Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen
+          Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.
+          Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der
+          Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf
+          mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der
+          Verlinkung nicht erkennbar.
+        </p>
+        <p>
+          Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete
+          Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von
+          Rechtsverletzungen werden wir derartige Links umgehend entfernen.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>Urheberrecht</h2>
+        <p>
+          Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen
+          dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art
+          der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen
+          Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind
+          nur für den privaten, nicht kommerziellen Gebrauch gestattet.
+        </p>
+      </section>
+    </div>
+  </article>
+</Layout>
